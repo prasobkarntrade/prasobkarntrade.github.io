@@ -4,6 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Prasobkarntrade</title>
+<link rel="icon" href="logo.png">
+<link rel="apple-touch-icon" href="logo.png">
+<link rel="manifest" href="manifest.json">
+<meta name="description" content="บันทึกการเทรด Trade Journal">
+<meta property="og:title" content="Prasobkarntrade">
+<meta property="og:description" content="บันทึกการเทรด Trade Journal">
+<meta property="og:url" content="https://prasobkarntrade.github.io/">
+<meta property="og:image" content="https://prasobkarntrade.github.io/logo.png">
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
@@ -46,14 +54,14 @@ dialog::backdrop{background:#0008}
 </style>
 </head>
 <body>
-<div id="gate" style="max-width:360px;margin:25vh auto;padding:16px;text-align:center">
-<h1>Prasobkarntrade</h1>
+<div id="gate" style="max-width:360px;margin:8vh auto;padding:16px;text-align:center">
+<img src="logo.png" alt="Prasobkarntrade" style="width:100%;max-width:300px;border-radius:50%">
 <p>บันทึกการเทรดของคุณ<br>Your trading journal</p>
 <button id="login" type="button">เข้าสู่ระบบด้วย Google / Sign in with Google</button>
 <p id="gateMsg" role="alert"></p>
 </div>
 <main hidden>
-<header><h1 data-t="title"></h1><button id="lang" type="button"></button></header>
+<header><span style="display:flex;align-items:center;gap:8px;min-width:0"><img src="logo.png" alt="" width="40" height="40" style="border-radius:50%"><h1 data-t="title"></h1></span><button id="lang" type="button"></button></header>
 <p id="status" role="status"></p>
 <div id="cards"></div>
 <div class="nav"><button type="button" id="prev" aria-label="previous month">‹</button><strong id="title"></strong><button type="button" id="next" aria-label="next month">›</button></div>
