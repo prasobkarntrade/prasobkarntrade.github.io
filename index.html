@@ -28,6 +28,7 @@ article{border-top:1px solid var(--line);padding:10px 0}
 article div{display:flex;justify-content:space-between;gap:8px}
 article p{margin:4px 0;white-space:pre-wrap;overflow-wrap:anywhere}
 article button{width:auto;padding:2px 10px;font-size:.8rem;margin-right:6px}
+[hidden]{display:none!important}
 .up{color:var(--up)}.down{color:var(--down)}
 #status,#status2{color:var(--mute);font-size:.85rem}
 .nav{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}.nav button{width:48px}
@@ -49,6 +50,8 @@ dialog::backdrop{background:#0008}
 <main hidden>
 <header><h1 data-t="title"></h1><button id="lang" type="button"></button></header>
 <p id="status" role="status"></p>
+<label><span data-t="convert"></span><select id="view"><option>USD<option>USC<option>THB<option>EUR</select></label>
+<p style="font-size:.75rem;margin:4px 0 10px"><span id="rateInfo"></span> · <a href="https://www.exchangerate-api.com" style="color:var(--acc)">Rates By Exchange Rate API</a></p>
 <div class="nav"><button type="button" id="prev" aria-label="previous month">‹</button><strong id="title"></strong><button type="button" id="next" aria-label="next month">›</button></div>
 <div id="cal"></div>
 <input type="hidden" id="month">
@@ -62,6 +65,8 @@ dialog::backdrop{background:#0008}
 <label class="wide"><span data-t="time"></span><input type="time" id="time"></label>
 <label><span data-t="result"></span><select id="type"><option value="1" data-t="profit"></option><option value="-1" data-t="loss"></option><option value="0" data-t="even"></option></select></label>
 <label><span data-t="amount"></span><input type="number" id="amount" min="0" step="0.01" inputmode="decimal" required></label>
+<label><span data-t="cur"></span><select id="cur"><option value="USD">1. USD<option value="USC">2. USC<option value="THB">3. THB<option value="EUR">4. EUR</select></label>
+<p id="preview" style="margin:0;align-self:end;padding-bottom:9px"></p>
 <label class="wide"><span data-t="why"></span><textarea id="note" rows="3" maxlength="2000"></textarea></label>
 <button id="save" class="wide" disabled></button>
 <button id="cancel" type="button" class="wide" data-t="cancel" hidden></button>
@@ -86,13 +91,23 @@ dialog::backdrop{background:#0008}
 </main>
 <script>
 const T={
-th:{title:'Prasobkarntrade',date:'วันที่',pair:'คู่เงิน',other:'4. อื่นๆ',time:'เวลาที่เข้าไม้',even:'เท่าทุน',custom:'กรอกคู่เงินที่เทรด',result:'ผลลัพธ์',profit:'กำไร',loss:'ขาดทุน',amount:'จำนวนเงิน (USD)',why:'ทำไมถึงเข้าไม้นี้',save:'บันทึกไม้นี้',update:'บันทึกการแก้ไข',cancel:'ยกเลิกการแก้ไข',summary:'สรุปรายเดือน',overview:'ดูภาพรวมของเดือน',weekBtn:'ดูภาพรวมของอาทิตย์นี้',weekSum:'สรุปอาทิตย์นี้',goalW:'เป้ากำไรอาทิตย์นี้ (USD)',goalM:'เป้ากำไรของเดือนนี้ (USD)',setGoal:'บันทึกเป้าหมาย',noGoal:'ยังไม่ได้ตั้งเป้าหมาย',reached:'ถึงเป้าหมายแล้ว',remain:'ยังขาดอีก',month:'เลือกเดือน',list:'รายการของวันนี้ที่เลือก',empty:'ยังไม่มีรายการในวันนี้',tp:'กำไรรวม',tl:'ขาดทุนรวม',n:'จำนวนไม้',wr:'อัตราชนะ',days:'วันที่เทรด',edit:'แก้ไข',del:'ลบ',sure:'กดอีกครั้งเพื่อลบ',done:'บันทึกแล้ว',fail:'บันทึกหรือโหลดไม่สำเร็จ ลองใหม่อีกครั้ง',local:'ข้อมูลเก็บในเบราว์เซอร์นี้เท่านั้น',load:'กำลังโหลด…',net:'สุทธิ'},
-en:{title:'Prasobkarntrade',date:'Date',pair:'Symbol',other:'4. Other',time:'Entry time',even:'Breakeven',custom:'Enter your symbol',result:'Result',profit:'Profit',loss:'Loss',amount:'Amount (USD)',why:'Why did you take this trade?',save:'Save trade',update:'Save changes',cancel:'Cancel editing',summary:'Monthly summary',overview:'View monthly overview',weekBtn:'View this week',weekSum:'This week',goalW:'Profit goal this week (USD)',goalM:'Profit goal for this month (USD)',setGoal:'Save goal',noGoal:'No goal set yet',reached:'Goal reached',remain:'Still to go',month:'Month',list:'Trades on this day',empty:'No trades on this day yet.',tp:'Total profit',tl:'Total loss',n:'Trades',wr:'Win rate',days:'Days traded',edit:'Edit',del:'Delete',sure:'Tap again to delete',done:'Saved',fail:'Could not save or load. Please try again.',local:'Data is stored in this browser only.',load:'Loading…',net:'Net'}};
+th:{cur:'สกุลเงิน',convert:'แปลงและแสดงยอดเป็น',rateAt:'อัตราแลกเปลี่ยน ณ',noRate:'โหลดอัตราแลกเปลี่ยนไม่ได้ (USD/USC ยังแปลงได้)',title:'Prasobkarntrade',date:'วันที่',pair:'คู่เงิน',other:'4. อื่นๆ',time:'เวลาที่เข้าไม้',even:'เท่าทุน',custom:'กรอกคู่เงินที่เทรด',result:'ผลลัพธ์',profit:'กำไร',loss:'ขาดทุน',amount:'จำนวนเงิน',why:'ทำไมถึงเข้าไม้นี้',save:'บันทึกไม้นี้',update:'บันทึกการแก้ไข',cancel:'ยกเลิกการแก้ไข',summary:'สรุปรายเดือน',overview:'ดูภาพรวมของเดือน',weekBtn:'ดูภาพรวมของอาทิตย์นี้',weekSum:'สรุปอาทิตย์นี้',goalW:'เป้ากำไรอาทิตย์นี้',goalM:'เป้ากำไรของเดือนนี้',setGoal:'บันทึกเป้าหมาย',noGoal:'ยังไม่ได้ตั้งเป้าหมาย',reached:'ถึงเป้าหมายแล้ว',remain:'ยังขาดอีก',month:'เลือกเดือน',list:'รายการของวันนี้ที่เลือก',empty:'ยังไม่มีรายการในวันนี้',tp:'กำไรรวม',tl:'ขาดทุนรวม',n:'จำนวนไม้',wr:'อัตราชนะ',days:'วันที่เทรด',edit:'แก้ไข',del:'ลบ',sure:'กดอีกครั้งเพื่อลบ',done:'บันทึกแล้ว',fail:'บันทึกหรือโหลดไม่สำเร็จ ลองใหม่อีกครั้ง',local:'ข้อมูลเก็บในเบราว์เซอร์นี้เท่านั้น',load:'กำลังโหลด…',net:'สุทธิ'},
+en:{cur:'Currency',convert:'Convert and show totals in',rateAt:'Exchange rates as of',noRate:'Exchange rates unavailable (USD/USC still work)',title:'Prasobkarntrade',date:'Date',pair:'Symbol',other:'4. Other',time:'Entry time',even:'Breakeven',custom:'Enter your symbol',result:'Result',profit:'Profit',loss:'Loss',amount:'Amount',why:'Why did you take this trade?',save:'Save trade',update:'Save changes',cancel:'Cancel editing',summary:'Monthly summary',overview:'View monthly overview',weekBtn:'View this week',weekSum:'This week',goalW:'Profit goal this week',goalM:'Profit goal for this month',setGoal:'Save goal',noGoal:'No goal set yet',reached:'Goal reached',remain:'Still to go',month:'Month',list:'Trades on this day',empty:'No trades on this day yet.',tp:'Total profit',tl:'Total loss',n:'Trades',wr:'Win rate',days:'Days traded',edit:'Edit',del:'Delete',sure:'Tap again to delete',done:'Saved',fail:'Could not save or load. Please try again.',local:'Data is stored in this browser only.',load:'Loading…',net:'Net'}};
 const $=id=>document.getElementById(id);
 let lang='th',trades=[],col=null,editing=null,msg='load',week=false;
 try{lang=localStorage.getItem('lang')==='en'?'en':'th'}catch(e){}
 const t=k=>T[lang][k];
-const money=n=>(n>0?'+':n<0?'−':'')+'$'+Math.abs(n).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+let rates={USD:1,USC:100},rateDate='';
+try{const c=JSON.parse(localStorage.getItem('rates'));if(c){rates=c.rates;rateDate=c.date}}catch(e){}
+try{$('view').value=localStorage.getItem('view')||'USD';$('cur').value=localStorage.getItem('cur')||'USD'}catch(e){}
+const num=n=>Number.isFinite(n)?Math.abs(n).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}):'–';
+const conv=(v,from,to)=>from===to?v:v/rates[from]*rates[to];
+const money=n=>(n>0?'+':n<0?'−':'')+num(n)+' '+$('view').value;
+const converted=()=>trades.map(x=>x.date?{...x,raw:x.pl,pl:conv(x.pl,x.cur||'USD',$('view').value)}:x);
+function preview(){
+  const v=Number($('amount').value),from=$('cur').value,to=$('view').value;
+  $('preview').textContent=v&&from!==to?'≈ '+num(conv(v,from,to))+' '+to:'';
+}
 const today=new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,10);
 $('date').value=today;$('month').value=today.slice(0,7);
 function el(tag,text,cls){const e=document.createElement(tag);e.textContent=text;if(cls)e.className=cls;return e}
@@ -102,15 +117,17 @@ function render(){
   $('lang').textContent=lang==='th'?'English':'ไทย';
   $('save').textContent=t(editing?'update':'save');$('cancel').hidden=!editing;
   $('status').textContent=msg?t(msg):'';
-  const rows=trades.filter(x=>x.date.startsWith($('month').value)).sort((a,b)=>(b.date+(b.time||'')).localeCompare(a.date+(a.time||'')));
+  const rows=converted().filter(x=>x.date.startsWith($('month').value)).sort((a,b)=>(b.date+(b.time||'')).localeCompare(a.date+(a.time||'')));
   const src=week?weekRows():rows;
   const win=src.filter(x=>x.pl>0),sum=a=>a.reduce((s,x)=>s+Math.round(x.pl*100),0)/100;
   const net=sum(src);
-  const goal=trades.find(x=>x.id===goalId())?.goal;
+  const g=trades.find(x=>x.id===goalId());
+  const gv=g?conv(g.goal,g.cur||'USD',$('view').value):0,goal=Number.isFinite(gv)&&Number.isFinite(net)?gv:0;
+  $('rateInfo').textContent=rates.THB?t('rateAt')+' '+rateDate:t('noRate');preview();
   $('goalLabel').textContent=t(week?'goalW':'goalM');
-  if(document.activeElement!==$('goal'))$('goal').value=goal??'';
+  if(document.activeElement!==$('goal'))$('goal').value=goal?goal.toFixed(2):'';
   $('bar').hidden=!goal;$('bar').value=goal?Math.max(0,Math.min(100,net/goal*100)):0;
-  $('goalMsg').textContent=!goal?t('noGoal'):net>=goal?t('reached'):t('remain')+' $'+(goal-net).toFixed(2)+' ('+Math.max(0,Math.floor(net/goal*100))+'%)';
+  $('goalMsg').textContent=!goal?t('noGoal'):net>=goal?t('reached'):t('remain')+' '+num(goal-net)+' '+$('view').value+' ('+Math.max(0,Math.floor(net/goal*100))+'%)';
   $('net').textContent=t('net')+' '+money(net);$('net').className=net>0?'up':net<0?'down':'';
   $('stats').replaceChildren(...[['tp',money(sum(win)),'up'],['tl',money(sum(src.filter(x=>x.pl<0))),'down'],['n',src.length],['wr',src.length?Math.round(win.length/src.length*100)+'%':'–'],['days',new Set(src.map(x=>x.date)).size]].flatMap(([k,v,c])=>[el('dt',t(k)),el('dd',v,c)]));
   calendar(rows);
@@ -120,9 +137,9 @@ function render(){
   const dayRows=rows.filter(x=>x.date===$('date').value);
   $('list').replaceChildren(...dayRows.map(x=>{
     const a=el('article',''),h=el('div','');
-    h.append(el('span',[x.time,x.pair].filter(Boolean).join('  ')),el('strong',x.pl?money(x.pl):t('even')+' $0.00',x.pl<0?'down':x.pl>0?'up':''));
+    h.append(el('span',[x.time,x.pair].filter(Boolean).join('  ')),el('strong',(x.raw?money(x.pl):t('even'))+(x.raw&&(x.cur||'USD')!==$('view').value?' ('+num(x.raw)+' '+(x.cur||'USD')+')':''),x.pl<0?'down':x.pl>0?'up':''));
     const ed=el('button',t('edit')),del=el('button',t('del'));
-    ed.onclick=()=>{editing=x.id;$('date').value=x.date;setPair(x.pair);$('type').value=String(Math.sign(x.pl));$('amount').value=Math.abs(x.pl);$('time').value=x.time||'';syncType();$('note').value=x.note;render();$('form').scrollIntoView()};
+    ed.onclick=()=>{editing=x.id;$('date').value=x.date;setPair(x.pair);$('type').value=String(Math.sign(x.raw));$('amount').value=Math.abs(x.raw);$('cur').value=x.cur||'USD';$('time').value=x.time||'';syncType();$('note').value=x.note;render();$('form').scrollIntoView()};
     let armed=false;
     del.onclick=async()=>{if(!armed){armed=true;del.textContent=t('sure');return}
       try{await remove(x.id);if(editing===x.id)reset();msg=col?'':'local'}catch(e){msg='fail'}render()};
@@ -133,14 +150,14 @@ function render(){
 function goalId(){return week?'goal-w-'+weekRange()[0]:'goal-m-'+$('month').value}
 $('gf').onsubmit=async e=>{
   e.preventDefault();
-  try{await put(goalId(),{date:'',goal:Number($('goal').value)});$('goal').blur();render()}catch(err){$('goalMsg').textContent=t('fail')}
+  try{await put(goalId(),{date:'',goal:Number($('goal').value),cur:$('view').value});$('goal').blur();render()}catch(err){$('goalMsg').textContent=t('fail')}
 };
 function weekRange(){
   const d=new Date(today+'T00:00:00Z');d.setUTCDate(d.getUTCDate()-(d.getUTCDay()+6)%7);
   const start=d.toISOString().slice(0,10);d.setUTCDate(d.getUTCDate()+6);
   return [start,d.toISOString().slice(0,10)];
 }
-function weekRows(){const [a,b]=weekRange();return trades.filter(x=>x.date>=a&&x.date<=b)}
+function weekRows(){const [a,b]=weekRange();return converted().filter(x=>x.date>=a&&x.date<=b)}
 function calendar(rows){
   const [y,m]=$('month').value.split('-').map(Number),loc=lang==='th'?'th-TH':'en-GB';
   $('title').textContent=new Date(y,m-1,1).toLocaleDateString(loc,{month:'long',year:'numeric'});
@@ -186,12 +203,20 @@ function reset(){editing=null;$('amount').value=$('type').value==='0'?0:'';$('no
 $('form').onsubmit=async e=>{
   e.preventDefault();$('save').disabled=true;
   const id=editing||'t'+Date.now()+Math.random().toString(36).slice(2,6);
-  const d={date:$('date').value,time:$('time').value,pair:$('pair').value.trim().toUpperCase(),pl:Number($('amount').value)*Number($('type').value),note:$('note').value.trim()};
+  const d={cur:$('cur').value,date:$('date').value,time:$('time').value,pair:$('pair').value.trim().toUpperCase(),pl:Number($('amount').value)*Number($('type').value),note:$('note').value.trim()};
   try{await put(id,d);$('month').value=d.date.slice(0,7);reset();msg=col?'done':'local'}catch(err){msg='fail'}
   $('save').disabled=false;render();
 };
 $('cancel').onclick=()=>{reset();render()};
 $('month').onchange=render;
+$('amount').oninput=preview;
+$('cur').onchange=()=>{try{localStorage.setItem('cur',$('cur').value)}catch(e){}preview()};
+$('view').onchange=()=>{try{localStorage.setItem('view',$('view').value)}catch(e){}render()};
+fetch('https://open.er-api.com/v6/latest/USD').then(x=>x.json()).then(j=>{
+  if(j.result!=='success')return;
+  rates={USD:1,USC:100,THB:j.rates.THB,EUR:j.rates.EUR};rateDate=new Date(j.time_last_update_unix*1000).toISOString().slice(0,10);
+  try{localStorage.setItem('rates',JSON.stringify({rates,date:rateDate}))}catch(e){}render();
+}).catch(()=>{});
 $('lang').onclick=()=>{lang=lang==='th'?'en':'th';try{localStorage.setItem('lang',lang)}catch(e){}render()};
 render();
 // วางค่า firebaseConfig จาก Firebase Console ตรงนี้
