@@ -91,6 +91,7 @@ dialog::backdrop{background:#0008}
 <label class="wide"><span id="goalLabel"></span><input type="number" id="goal" min="0.01" step="0.01" inputmode="decimal" required></label>
 <button class="wide" data-t="setGoal"></button>
 </form>
+<button type="button" id="delGoal" data-t="delGoal" style="margin-top:8px;color:var(--down)" hidden></button>
 <progress id="bar" max="100" value="0" style="width:100%;margin-top:10px"></progress>
 <p id="goalMsg" role="status"></p>
 </dialog>
@@ -98,8 +99,8 @@ dialog::backdrop{background:#0008}
 </main>
 <script>
 const T={
-th:{weekPL:'กำไรสัปดาห์นี้',monthPL:'กำไรของเดือน',weekGoal:'เป้าหมายสัปดาห์',monthGoal:'เป้าหมายเดือน',session:'ช่วงเวลาตลาด',cur:'สกุลเงิน',convert:'แปลงและแสดงยอดเป็น',rateAt:'อัตราแลกเปลี่ยน ณ',noRate:'โหลดอัตราแลกเปลี่ยนไม่ได้ (USD/USC ยังแปลงได้)',title:'Prasobkarntrade',date:'วันที่',pair:'คู่เงิน',other:'4. อื่นๆ',time:'เวลาที่เข้าไม้',even:'เท่าทุน',custom:'กรอกคู่เงินที่เทรด',result:'ผลลัพธ์',profit:'กำไร',loss:'ขาดทุน',amount:'จำนวนเงิน',why:'ทำไมถึงเข้าไม้นี้',save:'บันทึกไม้นี้',update:'บันทึกการแก้ไข',cancel:'ยกเลิกการแก้ไข',summary:'สรุปรายเดือน',overview:'ดูภาพรวมของเดือน',weekBtn:'ดูภาพรวมของสัปดาห์',weekSum:'สรุปสัปดาห์นี้',goalW:'เป้ากำไรสัปดาห์นี้',goalM:'เป้ากำไรของเดือนนี้',setGoal:'บันทึกเป้าหมาย',noGoal:'ยังไม่ได้ตั้งเป้าหมาย',reached:'ถึงเป้าหมายแล้ว',remain:'ยังขาดอีก',month:'เลือกเดือน',list:'รายการของวันนี้ที่เลือก',empty:'ยังไม่มีรายการในวันนี้',tp:'กำไรรวม',tl:'ขาดทุนรวม',n:'จำนวนไม้',wr:'อัตราชนะ',days:'วันที่เทรด',edit:'แก้ไข',del:'ลบ',sure:'กดอีกครั้งเพื่อลบ',done:'บันทึกแล้ว',fail:'บันทึกหรือโหลดไม่สำเร็จ ลองใหม่อีกครั้ง',local:'ข้อมูลเก็บในเบราว์เซอร์นี้เท่านั้น',load:'กำลังโหลด…',net:'สุทธิ'},
-en:{weekPL:'Week P&L',monthPL:'Month P&L',weekGoal:'Weekly goal',monthGoal:'Monthly goal',session:'Market session',cur:'Currency',convert:'Convert and show totals in',rateAt:'Exchange rates as of',noRate:'Exchange rates unavailable (USD/USC still work)',title:'Prasobkarntrade',date:'Date',pair:'Symbol',other:'4. Other',time:'Entry time',even:'Breakeven',custom:'Enter your symbol',result:'Result',profit:'Profit',loss:'Loss',amount:'Amount',why:'Why did you take this trade?',save:'Save trade',update:'Save changes',cancel:'Cancel editing',summary:'Monthly summary',overview:'View monthly overview',weekBtn:'View this week',weekSum:'This week',goalW:'Profit goal this week',goalM:'Profit goal for this month',setGoal:'Save goal',noGoal:'No goal set yet',reached:'Goal reached',remain:'Still to go',month:'Month',list:'Trades on this day',empty:'No trades on this day yet.',tp:'Total profit',tl:'Total loss',n:'Trades',wr:'Win rate',days:'Days traded',edit:'Edit',del:'Delete',sure:'Tap again to delete',done:'Saved',fail:'Could not save or load. Please try again.',local:'Data is stored in this browser only.',load:'Loading…',net:'Net'}};
+th:{delGoal:'ลบเป้าหมาย',weekPL:'กำไรสัปดาห์นี้',monthPL:'กำไรของเดือน',weekGoal:'เป้าหมายสัปดาห์',monthGoal:'เป้าหมายเดือน',session:'ช่วงเวลาตลาด',cur:'สกุลเงิน',convert:'แปลงและแสดงยอดเป็น',rateAt:'อัตราแลกเปลี่ยน ณ',noRate:'โหลดอัตราแลกเปลี่ยนไม่ได้ (USD/USC ยังแปลงได้)',title:'Prasobkarntrade',date:'วันที่',pair:'คู่เงิน',other:'4. อื่นๆ',time:'เวลาที่เข้าไม้',even:'เท่าทุน',custom:'กรอกคู่เงินที่เทรด',result:'ผลลัพธ์',profit:'กำไร',loss:'ขาดทุน',amount:'จำนวนเงิน',why:'ทำไมถึงเข้าไม้นี้',save:'บันทึกไม้นี้',update:'บันทึกการแก้ไข',cancel:'ยกเลิกการแก้ไข',summary:'สรุปรายเดือน',overview:'ดูภาพรวมของเดือน',weekBtn:'ดูภาพรวมของสัปดาห์',weekSum:'สรุปสัปดาห์นี้',goalW:'เป้ากำไรสัปดาห์นี้',goalM:'เป้ากำไรของเดือนนี้',setGoal:'บันทึกเป้าหมาย',noGoal:'ยังไม่ได้ตั้งเป้าหมาย',reached:'ถึงเป้าหมายแล้ว',remain:'ยังขาดอีก',month:'เลือกเดือน',list:'รายการของวันนี้ที่เลือก',empty:'ยังไม่มีรายการในวันนี้',tp:'กำไรรวม',tl:'ขาดทุนรวม',n:'จำนวนไม้',wr:'อัตราชนะ',days:'วันที่เทรด',edit:'แก้ไข',del:'ลบ',sure:'กดอีกครั้งเพื่อลบ',done:'บันทึกแล้ว',fail:'บันทึกหรือโหลดไม่สำเร็จ ลองใหม่อีกครั้ง',local:'ข้อมูลเก็บในเบราว์เซอร์นี้เท่านั้น',load:'กำลังโหลด…',net:'สุทธิ'},
+en:{delGoal:'Delete goal',weekPL:'Week P&L',monthPL:'Month P&L',weekGoal:'Weekly goal',monthGoal:'Monthly goal',session:'Market session',cur:'Currency',convert:'Convert and show totals in',rateAt:'Exchange rates as of',noRate:'Exchange rates unavailable (USD/USC still work)',title:'Prasobkarntrade',date:'Date',pair:'Symbol',other:'4. Other',time:'Entry time',even:'Breakeven',custom:'Enter your symbol',result:'Result',profit:'Profit',loss:'Loss',amount:'Amount',why:'Why did you take this trade?',save:'Save trade',update:'Save changes',cancel:'Cancel editing',summary:'Monthly summary',overview:'View monthly overview',weekBtn:'View this week',weekSum:'This week',goalW:'Profit goal this week',goalM:'Profit goal for this month',setGoal:'Save goal',noGoal:'No goal set yet',reached:'Goal reached',remain:'Still to go',month:'Month',list:'Trades on this day',empty:'No trades on this day yet.',tp:'Total profit',tl:'Total loss',n:'Trades',wr:'Win rate',days:'Days traded',edit:'Edit',del:'Delete',sure:'Tap again to delete',done:'Saved',fail:'Could not save or load. Please try again.',local:'Data is stored in this browser only.',load:'Loading…',net:'Net'}};
 const $=id=>document.getElementById(id);
 let lang='th',trades=[],col=null,editing=null,msg='load',week=false;
 try{lang=localStorage.getItem('lang')==='en'?'en':'th'}catch(e){}
@@ -131,6 +132,7 @@ function render(){
   const g=trades.find(x=>x.id===goalId());
   const gv=g?conv(g.goal,g.cur||'USD',$('view').value):0,goal=Number.isFinite(gv)&&Number.isFinite(net)?gv:0;
   $('rateInfo').textContent=rates.THB?t('rateAt')+' '+rateDate:t('noRate');preview();
+  $('delGoal').hidden=!g;if(g)armDelete($('delGoal'),goalId(),t('delGoal'));
   $('goalLabel').textContent=t(week?'goalW':'goalM');
   if(document.activeElement!==$('goal'))$('goal').value=goal?goal.toFixed(2):'';
   $('bar').hidden=!goal;$('bar').value=goal?Math.max(0,Math.min(100,net/goal*100)):0;
@@ -166,6 +168,13 @@ function weekRange(){
   return [start,d.toISOString().slice(0,10)];
 }
 function weekRows(){const [a,b]=weekRange();return converted().filter(x=>x.date>=a&&x.date<=b)}
+function armDelete(b,id,label){
+  let armed=false;b.textContent=label;
+  b.onclick=async()=>{
+    if(!armed){armed=true;b.textContent=t('sure');return}
+    try{await remove(id);$('goal').value='';msg=col?'':'local';render()}catch(e){msg='fail';render();$('goalMsg').textContent=t('fail')}
+  };
+}
 function goalCards(rows){
   const v=$('view').value;
   $('cards').replaceChildren(...[[true,weekRows(),'goal-w-'+weekRange()[0]],[false,rows,'goal-m-'+$('month').value]].map(([w,list,id])=>{
@@ -175,7 +184,9 @@ function goalCards(rows){
     left.append(el('small',t(w?'weekPL':'monthPL')),el('strong',money(net),'pl '+(net<0?'down':net>0?'up':'')));
     edit.type='button';edit.setAttribute('aria-label',t('setGoal'));
     edit.onclick=()=>{week=w;render();$('sum').showModal()};
-    top.append(el('span',t(w?'weekGoal':'monthGoal')),edit);
+    const tools=el('span','');tools.append(edit);
+    if(g){const del=el('button','');del.type='button';del.style.cssText='margin-left:4px;color:var(--down)';armDelete(del,id,'🗑');tools.append(del)}
+    top.append(el('span',t(w?'weekGoal':'monthGoal')),tools);
     p.max=100;p.value=ok?Math.max(0,Math.min(100,net/gv*100)):0;
     bottom.append(el('span',ok?Math.floor(net/gv*100)+'%':'',net<0?'down':''),el('span',ok?num(gv)+' '+v:t('noGoal'),ok?'up':''));
     right.append(top,p,bottom);card.append(left,right);return card;
