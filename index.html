@@ -29,6 +29,11 @@ article div{display:flex;justify-content:space-between;gap:8px}
 article p{margin:4px 0;white-space:pre-wrap;overflow-wrap:anywhere}
 article button{width:auto;padding:2px 10px;font-size:.8rem;margin-right:6px}
 [hidden]{display:none!important}
+.gc{display:grid;grid-template-columns:auto 1fr;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin-bottom:8px}
+.gc>div+div{border-left:1px solid var(--line);padding-left:12px;min-width:0}
+.gc strong.pl{display:block;font-size:1.4rem}.gc small{color:var(--mute)}
+.gr{display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:.85rem}
+.gc button{width:auto;padding:0 8px}.gc progress{display:block;width:100%;margin:4px 0}
 .up{color:var(--up)}.down{color:var(--down)}
 #status,#status2{color:var(--mute);font-size:.85rem}
 .nav{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}.nav button{width:48px}
@@ -50,6 +55,7 @@ dialog::backdrop{background:#0008}
 <main hidden>
 <header><h1 data-t="title"></h1><button id="lang" type="button"></button></header>
 <p id="status" role="status"></p>
+<div id="cards"></div>
 <div class="nav"><button type="button" id="prev" aria-label="previous month">‹</button><strong id="title"></strong><button type="button" id="next" aria-label="next month">›</button></div>
 <div id="cal"></div>
 <input type="hidden" id="month">
@@ -92,8 +98,8 @@ dialog::backdrop{background:#0008}
 </main>
 <script>
 const T={
-th:{session:'ช่วงเวลาตลาด',cur:'สกุลเงิน',convert:'แปลงและแสดงยอดเป็น',rateAt:'อัตราแลกเปลี่ยน ณ',noRate:'โหลดอัตราแลกเปลี่ยนไม่ได้ (USD/USC ยังแปลงได้)',title:'Prasobkarntrade',date:'วันที่',pair:'คู่เงิน',other:'4. อื่นๆ',time:'เวลาที่เข้าไม้',even:'เท่าทุน',custom:'กรอกคู่เงินที่เทรด',result:'ผลลัพธ์',profit:'กำไร',loss:'ขาดทุน',amount:'จำนวนเงิน',why:'ทำไมถึงเข้าไม้นี้',save:'บันทึกไม้นี้',update:'บันทึกการแก้ไข',cancel:'ยกเลิกการแก้ไข',summary:'สรุปรายเดือน',overview:'ดูภาพรวมของเดือน',weekBtn:'ดูภาพรวมของอาทิตย์นี้',weekSum:'สรุปอาทิตย์นี้',goalW:'เป้ากำไรอาทิตย์นี้',goalM:'เป้ากำไรของเดือนนี้',setGoal:'บันทึกเป้าหมาย',noGoal:'ยังไม่ได้ตั้งเป้าหมาย',reached:'ถึงเป้าหมายแล้ว',remain:'ยังขาดอีก',month:'เลือกเดือน',list:'รายการของวันนี้ที่เลือก',empty:'ยังไม่มีรายการในวันนี้',tp:'กำไรรวม',tl:'ขาดทุนรวม',n:'จำนวนไม้',wr:'อัตราชนะ',days:'วันที่เทรด',edit:'แก้ไข',del:'ลบ',sure:'กดอีกครั้งเพื่อลบ',done:'บันทึกแล้ว',fail:'บันทึกหรือโหลดไม่สำเร็จ ลองใหม่อีกครั้ง',local:'ข้อมูลเก็บในเบราว์เซอร์นี้เท่านั้น',load:'กำลังโหลด…',net:'สุทธิ'},
-en:{session:'Market session',cur:'Currency',convert:'Convert and show totals in',rateAt:'Exchange rates as of',noRate:'Exchange rates unavailable (USD/USC still work)',title:'Prasobkarntrade',date:'Date',pair:'Symbol',other:'4. Other',time:'Entry time',even:'Breakeven',custom:'Enter your symbol',result:'Result',profit:'Profit',loss:'Loss',amount:'Amount',why:'Why did you take this trade?',save:'Save trade',update:'Save changes',cancel:'Cancel editing',summary:'Monthly summary',overview:'View monthly overview',weekBtn:'View this week',weekSum:'This week',goalW:'Profit goal this week',goalM:'Profit goal for this month',setGoal:'Save goal',noGoal:'No goal set yet',reached:'Goal reached',remain:'Still to go',month:'Month',list:'Trades on this day',empty:'No trades on this day yet.',tp:'Total profit',tl:'Total loss',n:'Trades',wr:'Win rate',days:'Days traded',edit:'Edit',del:'Delete',sure:'Tap again to delete',done:'Saved',fail:'Could not save or load. Please try again.',local:'Data is stored in this browser only.',load:'Loading…',net:'Net'}};
+th:{weekPL:'กำไรสัปดาห์นี้',monthPL:'กำไรของเดือน',weekGoal:'เป้าหมายสัปดาห์',monthGoal:'เป้าหมายเดือน',session:'ช่วงเวลาตลาด',cur:'สกุลเงิน',convert:'แปลงและแสดงยอดเป็น',rateAt:'อัตราแลกเปลี่ยน ณ',noRate:'โหลดอัตราแลกเปลี่ยนไม่ได้ (USD/USC ยังแปลงได้)',title:'Prasobkarntrade',date:'วันที่',pair:'คู่เงิน',other:'4. อื่นๆ',time:'เวลาที่เข้าไม้',even:'เท่าทุน',custom:'กรอกคู่เงินที่เทรด',result:'ผลลัพธ์',profit:'กำไร',loss:'ขาดทุน',amount:'จำนวนเงิน',why:'ทำไมถึงเข้าไม้นี้',save:'บันทึกไม้นี้',update:'บันทึกการแก้ไข',cancel:'ยกเลิกการแก้ไข',summary:'สรุปรายเดือน',overview:'ดูภาพรวมของเดือน',weekBtn:'ดูภาพรวมของสัปดาห์',weekSum:'สรุปสัปดาห์นี้',goalW:'เป้ากำไรสัปดาห์นี้',goalM:'เป้ากำไรของเดือนนี้',setGoal:'บันทึกเป้าหมาย',noGoal:'ยังไม่ได้ตั้งเป้าหมาย',reached:'ถึงเป้าหมายแล้ว',remain:'ยังขาดอีก',month:'เลือกเดือน',list:'รายการของวันนี้ที่เลือก',empty:'ยังไม่มีรายการในวันนี้',tp:'กำไรรวม',tl:'ขาดทุนรวม',n:'จำนวนไม้',wr:'อัตราชนะ',days:'วันที่เทรด',edit:'แก้ไข',del:'ลบ',sure:'กดอีกครั้งเพื่อลบ',done:'บันทึกแล้ว',fail:'บันทึกหรือโหลดไม่สำเร็จ ลองใหม่อีกครั้ง',local:'ข้อมูลเก็บในเบราว์เซอร์นี้เท่านั้น',load:'กำลังโหลด…',net:'สุทธิ'},
+en:{weekPL:'Week P&L',monthPL:'Month P&L',weekGoal:'Weekly goal',monthGoal:'Monthly goal',session:'Market session',cur:'Currency',convert:'Convert and show totals in',rateAt:'Exchange rates as of',noRate:'Exchange rates unavailable (USD/USC still work)',title:'Prasobkarntrade',date:'Date',pair:'Symbol',other:'4. Other',time:'Entry time',even:'Breakeven',custom:'Enter your symbol',result:'Result',profit:'Profit',loss:'Loss',amount:'Amount',why:'Why did you take this trade?',save:'Save trade',update:'Save changes',cancel:'Cancel editing',summary:'Monthly summary',overview:'View monthly overview',weekBtn:'View this week',weekSum:'This week',goalW:'Profit goal this week',goalM:'Profit goal for this month',setGoal:'Save goal',noGoal:'No goal set yet',reached:'Goal reached',remain:'Still to go',month:'Month',list:'Trades on this day',empty:'No trades on this day yet.',tp:'Total profit',tl:'Total loss',n:'Trades',wr:'Win rate',days:'Days traded',edit:'Edit',del:'Delete',sure:'Tap again to delete',done:'Saved',fail:'Could not save or load. Please try again.',local:'Data is stored in this browser only.',load:'Loading…',net:'Net'}};
 const $=id=>document.getElementById(id);
 let lang='th',trades=[],col=null,editing=null,msg='load',week=false;
 try{lang=localStorage.getItem('lang')==='en'?'en':'th'}catch(e){}
@@ -132,6 +138,7 @@ function render(){
   $('net').textContent=t('net')+' '+money(net);$('net').className=net>0?'up':net<0?'down':'';
   $('stats').replaceChildren(...[['tp',money(sum(win)),'up'],['tl',money(sum(src.filter(x=>x.pl<0))),'down'],['n',src.length],['wr',src.length?Math.round(win.length/src.length*100)+'%':'–'],['days',new Set(src.map(x=>x.date)).size]].flatMap(([k,v,c])=>[el('dt',t(k)),el('dd',v,c)]));
   calendar(rows);
+  goalCards(rows);
   const range=weekRange().map(k=>new Date(k+'T00:00').toLocaleDateString(lang==='th'?'th-TH':'en-GB',{day:'numeric',month:'short'})).join(' – ');
   $('sumTitle').textContent=week?t('weekSum')+' '+range:t('summary')+' · '+$('title').textContent;
   $('status2').textContent=msg?t(msg):'';
@@ -159,6 +166,21 @@ function weekRange(){
   return [start,d.toISOString().slice(0,10)];
 }
 function weekRows(){const [a,b]=weekRange();return converted().filter(x=>x.date>=a&&x.date<=b)}
+function goalCards(rows){
+  const v=$('view').value;
+  $('cards').replaceChildren(...[[true,weekRows(),'goal-w-'+weekRange()[0]],[false,rows,'goal-m-'+$('month').value]].map(([w,list,id])=>{
+    const net=list.reduce((a,x)=>a+Math.round(x.pl*100),0)/100,g=trades.find(x=>x.id===id);
+    const gv=g?conv(g.goal,g.cur||'USD',v):0,ok=Number.isFinite(gv)&&gv>0&&Number.isFinite(net);
+    const card=el('div','','gc'),left=el('div',''),right=el('div',''),top=el('div','','gr'),bottom=el('div','','gr'),edit=el('button','✎'),p=el('progress','');
+    left.append(el('small',t(w?'weekPL':'monthPL')),el('strong',money(net),'pl '+(net<0?'down':net>0?'up':'')));
+    edit.type='button';edit.setAttribute('aria-label',t('setGoal'));
+    edit.onclick=()=>{week=w;render();$('sum').showModal()};
+    top.append(el('span',t(w?'weekGoal':'monthGoal')),edit);
+    p.max=100;p.value=ok?Math.max(0,Math.min(100,net/gv*100)):0;
+    bottom.append(el('span',ok?Math.floor(net/gv*100)+'%':'',net<0?'down':''),el('span',ok?num(gv)+' '+v:t('noGoal'),ok?'up':''));
+    right.append(top,p,bottom);card.append(left,right);return card;
+  }));
+}
 function calendar(rows){
   const [y,m]=$('month').value.split('-').map(Number),loc=lang==='th'?'th-TH':'en-GB';
   $('title').textContent=new Date(y,m-1,1).toLocaleDateString(loc,{month:'long',year:'numeric'});
