@@ -59,6 +59,7 @@ dialog::backdrop{background:#0008}
 <form id="form">
 <input type="hidden" id="date">
 <label><span data-t="pair"></span><select id="sym"><option value="XAUUSD">1. XAUUSD</option><option value="EURUSD">2. EURUSD</option><option value="BTC">3. BTC</option><option value="" data-t="other"></option></select></label>
+<label><span data-t="session"></span><select id="session"><option value="">–<option value="Asia Session">1. Asia Session<option value="London Session">2. London Session<option value="New York Session">3. New York Session</select></label>
 <label class="wide" id="otherBox" hidden><span data-t="custom"></span><input id="pair" value="XAUUSD" required maxlength="20" pattern=".*\S.*"></label>
 <label class="wide"><span data-t="time"></span><input type="time" id="time"></label>
 <label><span data-t="result"></span><select id="type"><option value="1" data-t="profit"></option><option value="-1" data-t="loss"></option><option value="0" data-t="even"></option></select></label>
@@ -91,8 +92,8 @@ dialog::backdrop{background:#0008}
 </main>
 <script>
 const T={
-th:{cur:'สกุลเงิน',convert:'แปลงและแสดงยอดเป็น',rateAt:'อัตราแลกเปลี่ยน ณ',noRate:'โหลดอัตราแลกเปลี่ยนไม่ได้ (USD/USC ยังแปลงได้)',title:'Prasobkarntrade',date:'วันที่',pair:'คู่เงิน',other:'4. อื่นๆ',time:'เวลาที่เข้าไม้',even:'เท่าทุน',custom:'กรอกคู่เงินที่เทรด',result:'ผลลัพธ์',profit:'กำไร',loss:'ขาดทุน',amount:'จำนวนเงิน',why:'ทำไมถึงเข้าไม้นี้',save:'บันทึกไม้นี้',update:'บันทึกการแก้ไข',cancel:'ยกเลิกการแก้ไข',summary:'สรุปรายเดือน',overview:'ดูภาพรวมของเดือน',weekBtn:'ดูภาพรวมของอาทิตย์นี้',weekSum:'สรุปอาทิตย์นี้',goalW:'เป้ากำไรอาทิตย์นี้',goalM:'เป้ากำไรของเดือนนี้',setGoal:'บันทึกเป้าหมาย',noGoal:'ยังไม่ได้ตั้งเป้าหมาย',reached:'ถึงเป้าหมายแล้ว',remain:'ยังขาดอีก',month:'เลือกเดือน',list:'รายการของวันนี้ที่เลือก',empty:'ยังไม่มีรายการในวันนี้',tp:'กำไรรวม',tl:'ขาดทุนรวม',n:'จำนวนไม้',wr:'อัตราชนะ',days:'วันที่เทรด',edit:'แก้ไข',del:'ลบ',sure:'กดอีกครั้งเพื่อลบ',done:'บันทึกแล้ว',fail:'บันทึกหรือโหลดไม่สำเร็จ ลองใหม่อีกครั้ง',local:'ข้อมูลเก็บในเบราว์เซอร์นี้เท่านั้น',load:'กำลังโหลด…',net:'สุทธิ'},
-en:{cur:'Currency',convert:'Convert and show totals in',rateAt:'Exchange rates as of',noRate:'Exchange rates unavailable (USD/USC still work)',title:'Prasobkarntrade',date:'Date',pair:'Symbol',other:'4. Other',time:'Entry time',even:'Breakeven',custom:'Enter your symbol',result:'Result',profit:'Profit',loss:'Loss',amount:'Amount',why:'Why did you take this trade?',save:'Save trade',update:'Save changes',cancel:'Cancel editing',summary:'Monthly summary',overview:'View monthly overview',weekBtn:'View this week',weekSum:'This week',goalW:'Profit goal this week',goalM:'Profit goal for this month',setGoal:'Save goal',noGoal:'No goal set yet',reached:'Goal reached',remain:'Still to go',month:'Month',list:'Trades on this day',empty:'No trades on this day yet.',tp:'Total profit',tl:'Total loss',n:'Trades',wr:'Win rate',days:'Days traded',edit:'Edit',del:'Delete',sure:'Tap again to delete',done:'Saved',fail:'Could not save or load. Please try again.',local:'Data is stored in this browser only.',load:'Loading…',net:'Net'}};
+th:{session:'ช่วงเวลาตลาด',cur:'สกุลเงิน',convert:'แปลงและแสดงยอดเป็น',rateAt:'อัตราแลกเปลี่ยน ณ',noRate:'โหลดอัตราแลกเปลี่ยนไม่ได้ (USD/USC ยังแปลงได้)',title:'Prasobkarntrade',date:'วันที่',pair:'คู่เงิน',other:'4. อื่นๆ',time:'เวลาที่เข้าไม้',even:'เท่าทุน',custom:'กรอกคู่เงินที่เทรด',result:'ผลลัพธ์',profit:'กำไร',loss:'ขาดทุน',amount:'จำนวนเงิน',why:'ทำไมถึงเข้าไม้นี้',save:'บันทึกไม้นี้',update:'บันทึกการแก้ไข',cancel:'ยกเลิกการแก้ไข',summary:'สรุปรายเดือน',overview:'ดูภาพรวมของเดือน',weekBtn:'ดูภาพรวมของอาทิตย์นี้',weekSum:'สรุปอาทิตย์นี้',goalW:'เป้ากำไรอาทิตย์นี้',goalM:'เป้ากำไรของเดือนนี้',setGoal:'บันทึกเป้าหมาย',noGoal:'ยังไม่ได้ตั้งเป้าหมาย',reached:'ถึงเป้าหมายแล้ว',remain:'ยังขาดอีก',month:'เลือกเดือน',list:'รายการของวันนี้ที่เลือก',empty:'ยังไม่มีรายการในวันนี้',tp:'กำไรรวม',tl:'ขาดทุนรวม',n:'จำนวนไม้',wr:'อัตราชนะ',days:'วันที่เทรด',edit:'แก้ไข',del:'ลบ',sure:'กดอีกครั้งเพื่อลบ',done:'บันทึกแล้ว',fail:'บันทึกหรือโหลดไม่สำเร็จ ลองใหม่อีกครั้ง',local:'ข้อมูลเก็บในเบราว์เซอร์นี้เท่านั้น',load:'กำลังโหลด…',net:'สุทธิ'},
+en:{session:'Market session',cur:'Currency',convert:'Convert and show totals in',rateAt:'Exchange rates as of',noRate:'Exchange rates unavailable (USD/USC still work)',title:'Prasobkarntrade',date:'Date',pair:'Symbol',other:'4. Other',time:'Entry time',even:'Breakeven',custom:'Enter your symbol',result:'Result',profit:'Profit',loss:'Loss',amount:'Amount',why:'Why did you take this trade?',save:'Save trade',update:'Save changes',cancel:'Cancel editing',summary:'Monthly summary',overview:'View monthly overview',weekBtn:'View this week',weekSum:'This week',goalW:'Profit goal this week',goalM:'Profit goal for this month',setGoal:'Save goal',noGoal:'No goal set yet',reached:'Goal reached',remain:'Still to go',month:'Month',list:'Trades on this day',empty:'No trades on this day yet.',tp:'Total profit',tl:'Total loss',n:'Trades',wr:'Win rate',days:'Days traded',edit:'Edit',del:'Delete',sure:'Tap again to delete',done:'Saved',fail:'Could not save or load. Please try again.',local:'Data is stored in this browser only.',load:'Loading…',net:'Net'}};
 const $=id=>document.getElementById(id);
 let lang='th',trades=[],col=null,editing=null,msg='load',week=false;
 try{lang=localStorage.getItem('lang')==='en'?'en':'th'}catch(e){}
@@ -137,9 +138,9 @@ function render(){
   const dayRows=rows.filter(x=>x.date===$('date').value);
   $('list').replaceChildren(...dayRows.map(x=>{
     const a=el('article',''),h=el('div','');
-    h.append(el('span',[x.time,x.pair].filter(Boolean).join('  ')),el('strong',(x.raw?money(x.pl):t('even'))+(x.raw&&(x.cur||'USD')!==$('view').value?' ('+num(x.raw)+' '+(x.cur||'USD')+')':''),x.pl<0?'down':x.pl>0?'up':''));
+    h.append(el('span',[x.time,x.pair,x.session].filter(Boolean).join('  ')),el('strong',(x.raw?money(x.pl):t('even'))+(x.raw&&(x.cur||'USD')!==$('view').value?' ('+num(x.raw)+' '+(x.cur||'USD')+')':''),x.pl<0?'down':x.pl>0?'up':''));
     const ed=el('button',t('edit')),del=el('button',t('del'));
-    ed.onclick=()=>{editing=x.id;$('date').value=x.date;setPair(x.pair);$('type').value=String(Math.sign(x.raw));$('amount').value=Math.abs(x.raw);$('cur').value=x.cur||'USD';$('time').value=x.time||'';syncType();$('note').value=x.note;render();$('form').scrollIntoView()};
+    ed.onclick=()=>{editing=x.id;$('date').value=x.date;setPair(x.pair);$('type').value=String(Math.sign(x.raw));$('amount').value=Math.abs(x.raw);$('cur').value=x.cur||'USD';$('session').value=x.session||'';$('time').value=x.time||'';syncType();$('note').value=x.note;render();$('form').scrollIntoView()};
     let armed=false;
     del.onclick=async()=>{if(!armed){armed=true;del.textContent=t('sure');return}
       try{await remove(x.id);if(editing===x.id)reset();msg=col?'':'local'}catch(e){msg='fail'}render()};
@@ -199,11 +200,11 @@ function setPair(p){
 $('sym').onchange=()=>{setPair($('sym').value);if(!$('sym').value)$('pair').focus()};
 function syncType(){const even=$('type').value==='0';$('amount').disabled=even;if(even)$('amount').value=0}
 $('type').onchange=()=>{if($('type').value!=='0'&&$('amount').disabled)$('amount').value='';syncType()};
-function reset(){editing=null;$('amount').value=$('type').value==='0'?0:'';$('note').value='';$('time').value=''}
+function reset(){editing=null;$('amount').value=$('type').value==='0'?0:'';$('note').value='';$('time').value='';$('session').value=''}
 $('form').onsubmit=async e=>{
   e.preventDefault();$('save').disabled=true;
   const id=editing||'t'+Date.now()+Math.random().toString(36).slice(2,6);
-  const d={cur:$('cur').value,date:$('date').value,time:$('time').value,pair:$('pair').value.trim().toUpperCase(),pl:Number($('amount').value)*Number($('type').value),note:$('note').value.trim()};
+  const d={session:$('session').value,cur:$('cur').value,date:$('date').value,time:$('time').value,pair:$('pair').value.trim().toUpperCase(),pl:Number($('amount').value)*Number($('type').value),note:$('note').value.trim()};
   try{await put(id,d);$('month').value=d.date.slice(0,7);reset();msg=col?'done':'local'}catch(err){msg='fail'}
   $('save').disabled=false;render();
 };
