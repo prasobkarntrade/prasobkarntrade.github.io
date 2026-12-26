@@ -50,8 +50,6 @@ dialog::backdrop{background:#0008}
 <main hidden>
 <header><h1 data-t="title"></h1><button id="lang" type="button"></button></header>
 <p id="status" role="status"></p>
-<label><span data-t="convert"></span><select id="view"><option>USD<option>USC<option>THB<option>EUR</select></label>
-<p style="font-size:.75rem;margin:4px 0 10px"><span id="rateInfo"></span> · <a href="https://www.exchangerate-api.com" style="color:var(--acc)">Rates By Exchange Rate API</a></p>
 <div class="nav"><button type="button" id="prev" aria-label="previous month">‹</button><strong id="title"></strong><button type="button" id="next" aria-label="next month">›</button></div>
 <div id="cal"></div>
 <input type="hidden" id="month">
@@ -65,8 +63,10 @@ dialog::backdrop{background:#0008}
 <label class="wide"><span data-t="time"></span><input type="time" id="time"></label>
 <label><span data-t="result"></span><select id="type"><option value="1" data-t="profit"></option><option value="-1" data-t="loss"></option><option value="0" data-t="even"></option></select></label>
 <label><span data-t="amount"></span><input type="number" id="amount" min="0" step="0.01" inputmode="decimal" required></label>
-<label><span data-t="cur"></span><select id="cur"><option value="USD">1. USD<option value="USC">2. USC<option value="THB">3. THB<option value="EUR">4. EUR</select></label>
-<p id="preview" style="margin:0;align-self:end;padding-bottom:9px"></p>
+<label class="wide"><span data-t="cur"></span><select id="cur"><option value="USD">1. USD<option value="USC">2. USC<option value="THB">3. THB<option value="EUR">4. EUR</select></label>
+<label class="wide"><span data-t="convert"></span><select id="view"><option>USD<option>USC<option>THB<option>EUR</select></label>
+<p id="preview" class="wide" style="margin:0"></p>
+<p class="wide" style="font-size:.75rem;margin:0"><span id="rateInfo"></span> · <a href="https://www.exchangerate-api.com" style="color:var(--acc)">Rates By Exchange Rate API</a></p>
 <label class="wide"><span data-t="why"></span><textarea id="note" rows="3" maxlength="2000"></textarea></label>
 <button id="save" class="wide" disabled></button>
 <button id="cancel" type="button" class="wide" data-t="cancel" hidden></button>
