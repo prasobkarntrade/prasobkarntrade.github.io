@@ -68,6 +68,7 @@ button:active:not(:disabled),select:active,input:active,textarea:active{backgrou
 <main hidden>
 <header><span style="display:flex;align-items:center;gap:8px;min-width:0"><img src="logo.png" alt="" width="40" height="40" style="border-radius:50%"><h1 data-t="title"></h1></span><button id="lang" type="button"></button></header>
 <p id="status" role="status"></p>
+<label style="margin-bottom:10px"><span data-t="port"></span><input id="port" maxlength="40" style="font-size:1.15rem;font-weight:700;text-align:center" disabled></label>
 <div id="cards"></div>
 <div id="modes" style="display:flex;gap:6px;margin-bottom:8px"><button type="button" data-m="w" data-t="mW"></button><button type="button" data-m="m" data-t="mM"></button><button type="button" data-m="y" data-t="mY"></button></div>
 <div class="nav"><button type="button" id="prev" aria-label="previous month">‹</button><strong id="title"></strong><button type="button" id="next" aria-label="next month">›</button></div>
@@ -95,7 +96,8 @@ button:active:not(:disabled),select:active,input:active,textarea:active{backgrou
 <h2 data-t="list"></h2>
 <div id="list"></div>
 </dialog>
-<button type="button" id="openWeek" data-t="weekBtn" style="margin-top:14px"></button>
+<button type="button" id="openDay" data-t="dayBtn" style="margin-top:14px"></button>
+<button type="button" id="openWeek" data-t="weekBtn" style="margin-top:8px"></button>
 <button type="button" id="openSum" data-t="overview" style="margin-top:8px;background:var(--acc);color:var(--bg);font-weight:700"></button>
 <button type="button" id="openYear" data-t="yearBtn" style="margin-top:8px"></button>
 <dialog id="sum">
@@ -114,8 +116,8 @@ button:active:not(:disabled),select:active,input:active,textarea:active{backgrou
 </main>
 <script>
 const T={
-th:{mW:'สัปดาห์',mM:'เดือน',mY:'ปี',yearBtn:'ดูภาพรวมของปี',yearSum:'สรุปปี',goalY:'เป้ากำไรของปีนี้',yearPL:'กำไรของปี',yearGoal:'เป้าหมายปี',delGoal:'ลบเป้าหมาย',weekPL:'กำไรของสัปดาห์',monthPL:'กำไรของเดือน',weekGoal:'เป้าหมายสัปดาห์',monthGoal:'เป้าหมายเดือน',session:'ช่วงเวลาตลาด',cur:'สกุลเงิน',convert:'แปลงและแสดงยอดเป็น',rateAt:'อัตราแลกเปลี่ยน ณ',noRate:'โหลดอัตราแลกเปลี่ยนไม่ได้ (USD/USC ยังแปลงได้)',title:'Prasobkarntrade',date:'วันที่',pair:'คู่เงิน',other:'4. อื่นๆ',time:'เวลาที่เข้าไม้',even:'เท่าทุน',custom:'กรอกคู่เงินที่เทรด',result:'ผลลัพธ์',profit:'กำไร',loss:'ขาดทุน',amount:'จำนวนเงิน',why:'ทำไมถึงเข้าไม้นี้',save:'บันทึกไม้นี้',update:'บันทึกการแก้ไข',cancel:'ยกเลิกการแก้ไข',summary:'สรุปรายเดือน',overview:'ดูภาพรวมของเดือน',weekBtn:'ดูภาพรวมของสัปดาห์',weekSum:'สรุปสัปดาห์นี้',goalW:'เป้ากำไรของสัปดาห์',goalM:'เป้ากำไรของเดือนนี้',setGoal:'บันทึกเป้าหมาย',noGoal:'ยังไม่ได้ตั้งเป้าหมาย',reached:'ถึงเป้าหมายแล้ว',remain:'ยังขาดอีก',month:'เลือกเดือน',list:'รายการของวันนี้ที่เลือก',empty:'ยังไม่มีรายการในวันนี้',tp:'กำไรรวม',tl:'ขาดทุนรวม',n:'จำนวนไม้',wr:'อัตราชนะ',days:'วันที่เทรด',edit:'แก้ไข',del:'ลบ',sure:'กดอีกครั้งเพื่อลบ',done:'บันทึกแล้ว',fail:'บันทึกหรือโหลดไม่สำเร็จ ลองใหม่อีกครั้ง',local:'ข้อมูลเก็บในเบราว์เซอร์นี้เท่านั้น',load:'กำลังโหลด…',net:'สุทธิ'},
-en:{mW:'Week',mM:'Month',mY:'Year',yearBtn:'View yearly overview',yearSum:'Year',goalY:'Profit goal for this year',yearPL:'Year P&L',yearGoal:'Yearly goal',delGoal:'Delete goal',weekPL:'Week P&L',monthPL:'Month P&L',weekGoal:'Weekly goal',monthGoal:'Monthly goal',session:'Market session',cur:'Currency',convert:'Convert and show totals in',rateAt:'Exchange rates as of',noRate:'Exchange rates unavailable (USD/USC still work)',title:'Prasobkarntrade',date:'Date',pair:'Symbol',other:'4. Other',time:'Entry time',even:'Breakeven',custom:'Enter your symbol',result:'Result',profit:'Profit',loss:'Loss',amount:'Amount',why:'Why did you take this trade?',save:'Save trade',update:'Save changes',cancel:'Cancel editing',summary:'Monthly summary',overview:'View monthly overview',weekBtn:'View this week',weekSum:'This week',goalW:'Profit goal this week',goalM:'Profit goal for this month',setGoal:'Save goal',noGoal:'No goal set yet',reached:'Goal reached',remain:'Still to go',month:'Month',list:'Trades on this day',empty:'No trades on this day yet.',tp:'Total profit',tl:'Total loss',n:'Trades',wr:'Win rate',days:'Days traded',edit:'Edit',del:'Delete',sure:'Tap again to delete',done:'Saved',fail:'Could not save or load. Please try again.',local:'Data is stored in this browser only.',load:'Loading…',net:'Net'}};
+th:{port:'ชื่อพอร์ต',portHint:'ตั้งชื่อพอร์ตของคุณ',dayPL:'กำไร/ขาดทุนวันนี้',dayGoal:'เป้าหมายรายวัน',dayBtn:'ดูภาพรวมรายวัน',daySum:'สรุปรายวัน',goalD:'เป้ากำไรของวันนี้',mW:'สัปดาห์',mM:'เดือน',mY:'ปี',yearBtn:'ดูภาพรวมรายปี',yearSum:'สรุปปี',goalY:'เป้ากำไรของปีนี้',yearPL:'กำไร/ขาดทุนปี',yearGoal:'เป้าหมายรายปี',delGoal:'ลบเป้าหมาย',weekPL:'กำไร/ขาดทุนสัปดาห์',monthPL:'กำไร/ขาดทุนเดือน',weekGoal:'เป้าหมายรายสัปดาห์',monthGoal:'เป้าหมายรายเดือน',session:'ช่วงเวลาตลาด',cur:'สกุลเงิน',convert:'แปลงและแสดงยอดเป็น',rateAt:'อัตราแลกเปลี่ยน ณ',noRate:'โหลดอัตราแลกเปลี่ยนไม่ได้ (USD/USC ยังแปลงได้)',title:'Prasobkarntrade',date:'วันที่',pair:'คู่เงิน',other:'4. อื่นๆ',time:'เวลาที่เข้าไม้',even:'เท่าทุน',custom:'กรอกคู่เงินที่เทรด',result:'ผลลัพธ์',profit:'กำไร',loss:'ขาดทุน',amount:'จำนวนเงิน',why:'ทำไมถึงเข้าไม้นี้',save:'บันทึกไม้นี้',update:'บันทึกการแก้ไข',cancel:'ยกเลิกการแก้ไข',summary:'สรุปรายเดือน',overview:'ดูภาพรวมรายเดือน',weekBtn:'ดูภาพรวมรายสัปดาห์',weekSum:'สรุปสัปดาห์นี้',goalW:'เป้ากำไรของสัปดาห์',goalM:'เป้ากำไรของเดือนนี้',setGoal:'บันทึกเป้าหมาย',noGoal:'ยังไม่ได้ตั้งเป้าหมาย',reached:'ถึงเป้าหมายแล้ว',remain:'ยังขาดอีก',month:'เลือกเดือน',list:'รายการของวันนี้ที่เลือก',empty:'ยังไม่มีรายการในวันนี้',tp:'กำไรรวม',tl:'ขาดทุนรวม',n:'จำนวนไม้',wr:'อัตราชนะ',days:'วันที่เทรด',edit:'แก้ไข',del:'ลบ',sure:'กดอีกครั้งเพื่อลบ',done:'บันทึกแล้ว',fail:'บันทึกหรือโหลดไม่สำเร็จ ลองใหม่อีกครั้ง',local:'ข้อมูลเก็บในเบราว์เซอร์นี้เท่านั้น',load:'กำลังโหลด…',net:'สุทธิ'},
+en:{port:'Portfolio name',portHint:'Name your portfolio',dayPL:'Today P&L',dayGoal:'Daily goal',dayBtn:'Daily overview',daySum:'Daily summary',goalD:'Profit goal for today',mW:'Week',mM:'Month',mY:'Year',yearBtn:'Yearly overview',yearSum:'Year',goalY:'Profit goal for this year',yearPL:'Year P&L',yearGoal:'Yearly goal',delGoal:'Delete goal',weekPL:'Week P&L',monthPL:'Month P&L',weekGoal:'Weekly goal',monthGoal:'Monthly goal',session:'Market session',cur:'Currency',convert:'Convert and show totals in',rateAt:'Exchange rates as of',noRate:'Exchange rates unavailable (USD/USC still work)',title:'Prasobkarntrade',date:'Date',pair:'Symbol',other:'4. Other',time:'Entry time',even:'Breakeven',custom:'Enter your symbol',result:'Result',profit:'Profit',loss:'Loss',amount:'Amount',why:'Why did you take this trade?',save:'Save trade',update:'Save changes',cancel:'Cancel editing',summary:'Monthly summary',overview:'Monthly overview',weekBtn:'Weekly overview',weekSum:'This week',goalW:'Profit goal this week',goalM:'Profit goal for this month',setGoal:'Save goal',noGoal:'No goal set yet',reached:'Goal reached',remain:'Still to go',month:'Month',list:'Trades on this day',empty:'No trades on this day yet.',tp:'Total profit',tl:'Total loss',n:'Trades',wr:'Win rate',days:'Days traded',edit:'Edit',del:'Delete',sure:'Tap again to delete',done:'Saved',fail:'Could not save or load. Please try again.',local:'Data is stored in this browser only.',load:'Loading…',net:'Net'}};
 const $=id=>document.getElementById(id);
 let lang='th',trades=[],col=null,editing=null,msg='load',per='m',calMode='m',anchor='';
 try{lang=localStorage.getItem('lang')==='en'?'en':'th'}catch(e){}
@@ -141,14 +143,14 @@ function render(){
   $('save').textContent=t(editing?'update':'save');$('cancel').hidden=!editing;
   $('status').textContent=msg?t(msg):'';
   const rows=converted().filter(x=>x.date.startsWith($('month').value)).sort((a,b)=>(b.date+(b.time||'')).localeCompare(a.date+(a.time||'')));
-  const src=per==='w'?weekRows():per==='y'?yearRows():rows;
+  const src=per==='d'?todayRows():per==='w'?weekRows():per==='y'?yearRows():rows;
   const win=src.filter(x=>x.pl>0),sum=a=>a.reduce((s,x)=>s+Math.round(x.pl*100),0)/100;
   const net=sum(src);
   const g=trades.find(x=>x.id===goalId());
   const gv=g?conv(g.goal,g.cur||'USD',$('view').value):0,goal=Number.isFinite(gv)&&Number.isFinite(net)?gv:0;
   $('rateInfo').textContent=rates.THB?t('rateAt')+' '+rateDate:t('noRate');preview();
   $('delGoal').hidden=!g;if(g)armDelete($('delGoal'),goalId(),t('delGoal'));
-  $('goalLabel').textContent=t({w:'goalW',m:'goalM',y:'goalY'}[per]);
+  $('goalLabel').textContent=t({d:'goalD',w:'goalW',m:'goalM',y:'goalY'}[per]);
   if(document.activeElement!==$('goal'))$('goal').value=goal?goal.toFixed(2):'';
   $('bar').hidden=!goal;$('bar').value=goal?Math.max(0,Math.min(100,net/goal*100)):0;
   $('goalMsg').textContent=!goal?t('noGoal'):net>=goal?t('reached'):t('remain')+' '+num(goal-net)+' '+$('view').value+' ('+Math.max(0,Math.floor(net/goal*100))+'%)';
@@ -156,9 +158,11 @@ function render(){
   $('stats').replaceChildren(...[['tp',money(sum(win)),'up'],['tl',money(sum(src.filter(x=>x.pl<0))),'down'],['n',src.length],['wr',src.length?Math.round(win.length/src.length*100)+'%':'–'],['days',new Set(src.map(x=>x.date)).size]].flatMap(([k,v,c])=>[el('dt',t(k)),el('dd',v,c)]));
   calendar();
   goalCards(rows);
+  $('port').placeholder=t('portHint');$('port').disabled=$('save').disabled;
+  if(document.activeElement!==$('port'))$('port').value=trades.find(x=>x.id==='port')?.name||'';
   const range=weekRange().map(k=>new Date(k+'T00:00').toLocaleDateString(lang==='th'?'th-TH':'en-GB',{day:'numeric',month:'short'})).join(' – ');
   const [sy,sm]=$('month').value.split('-').map(Number),loc=lang==='th'?'th-TH':'en-GB';
-  $('sumTitle').textContent=per==='w'?t('weekSum')+' '+range:per==='y'?t('yearSum')+' '+new Date(sy,0,1).toLocaleDateString(loc,{year:'numeric'}):t('summary')+' · '+new Date(sy,sm-1,1).toLocaleDateString(loc,{month:'long',year:'numeric'});
+  $('sumTitle').textContent=per==='d'?t('daySum')+' '+new Date(today+'T00:00').toLocaleDateString(loc,{dateStyle:'long'}):per==='w'?t('weekSum')+' '+range:per==='y'?t('yearSum')+' '+new Date(sy,0,1).toLocaleDateString(loc,{year:'numeric'}):t('summary')+' · '+new Date(sy,sm-1,1).toLocaleDateString(loc,{month:'long',year:'numeric'});
   $('status2').textContent=msg?t(msg):'';
   const dayRows=converted().filter(x=>x.date===$('date').value);
   $('list').replaceChildren(...dayRows.map(x=>{
@@ -173,7 +177,8 @@ function render(){
   }));
   if(!dayRows.length)$('list').append(el('p',t('empty')));
 }
-function goalId(p=per){return p==='w'?'goal-w-'+weekRange()[0]:p==='y'?'goal-y-'+$('month').value.slice(0,4):'goal-m-'+$('month').value}
+function todayRows(){return converted().filter(x=>x.date===today)}
+function goalId(p=per){return p==='d'?'goal-d-'+today:p==='w'?'goal-w-'+weekRange()[0]:p==='y'?'goal-y-'+$('month').value.slice(0,4):'goal-m-'+$('month').value}
 function yearRows(){return converted().filter(x=>x.date.startsWith($('month').value.slice(0,4)))}
 $('gf').onsubmit=async e=>{
   e.preventDefault();
@@ -194,18 +199,21 @@ function armDelete(b,id,label){
 }
 function goalCards(rows){
   const v=$('view').value;
-  $('cards').replaceChildren(...[['w',weekRows(),'week'],['m',rows,'month'],['y',yearRows(),'year']].map(([p0,list,k])=>{
+  $('cards').replaceChildren(...[['d',todayRows(),'day'],['w',weekRows(),'week'],['m',rows,'month'],['y',yearRows(),'year']].map(([p0,list,k])=>{
     const id=goalId(p0);
     const net=list.reduce((a,x)=>a+Math.round(x.pl*100),0)/100,g=trades.find(x=>x.id===id);
     const gv=g?conv(g.goal,g.cur||'USD',v):0,ok=Number.isFinite(gv)&&gv>0&&Number.isFinite(net);
     const card=el('div','','gc'),left=el('div',''),right=el('div',''),top=el('div','','gr'),bottom=el('div','','gr'),edit=el('button','✎'),p=el('progress','');
-    left.append(el('small',t(k+'PL')),el('strong',money(net),'pl '+(net<0?'down':net>0?'up':'')));
+    const part=up=>list.filter(x=>up?x.pl>0:x.pl<0).reduce((a,x)=>a+Math.round(x.pl*100),0)/100;
+    const gain=el('small','▲ '+num(part(true)),'up'),lose=el('small','▼ '+num(part(false)),'down');
+    gain.style.cssText=lose.style.cssText='display:block';
+    left.append(el('small',t(k+'PL')),el('strong',money(net),'pl '+(net<0?'down':net>0?'up':'')),gain,lose);
     edit.type='button';edit.setAttribute('aria-label',t('setGoal'));
     edit.onclick=()=>{per=p0;render();$('sum').showModal()};
     const tools=el('span','');tools.append(edit);
     if(g){const del=el('button','');del.type='button';del.style.cssText='margin-left:4px;color:var(--down)';armDelete(del,id,'🗑');tools.append(del)}
     top.append(el('span',t(k+'Goal')),tools);
-    p.max=100;p.value=ok?Math.max(0,Math.min(100,net/gv*100)):0;
+    p.max=100;p.value=ok?Math.min(100,Math.abs(net)/gv*100):0;p.style.accentColor=net<0?'var(--down)':'var(--up)';
     bottom.append(el('span',ok?Math.floor(net/gv*100)+'%':'',net<0?'down':''),el('span',ok?num(gv)+' '+v:t('noGoal'),ok?'up':''));
     right.append(top,p,bottom);card.append(left,right);return card;
   }));
@@ -267,6 +275,7 @@ for(const b of $('modes').children)b.onclick=()=>{
 };
 $('openYear').onclick=()=>{per='y';render();$('sum').showModal()};
 $('openSum').onclick=()=>{per='m';render();$('sum').showModal()};
+$('openDay').onclick=()=>{per='d';render();$('sum').showModal()};
 $('openWeek').onclick=()=>{per='w';render();$('sum').showModal()};
 $('closeSum').onclick=()=>$('sum').close();
 $('prev').onclick=()=>shift(-1);$('next').onclick=()=>shift(1);
@@ -298,6 +307,10 @@ $('form').onsubmit=async e=>{
 };
 $('cancel').onclick=()=>{reset();render()};
 $('month').onchange=render;
+$('port').onchange=async()=>{
+  try{await put('port',{date:'',name:$('port').value.trim()});msg=col?'done':'local'}catch(e){msg='fail'}
+  render();
+};
 $('amount').oninput=preview;
 $('cur').onchange=()=>{try{localStorage.setItem('cur',$('cur').value)}catch(e){}preview()};
 $('view').onchange=()=>{try{localStorage.setItem('view',$('view').value)}catch(e){}render()};
