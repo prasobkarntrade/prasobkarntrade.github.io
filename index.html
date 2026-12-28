@@ -46,6 +46,7 @@ article button{width:auto;padding:2px 10px;font-size:.8rem;margin-right:6px}
 .screen{max-width:400px;margin:auto;padding:16px;text-align:center}
 body::before{content:'';position:fixed;inset:0;z-index:-1;background:linear-gradient(color-mix(in srgb,var(--bg) 45%,transparent),color-mix(in srgb,var(--bg) 45%,transparent)),var(--photo,url(bg.jpg)) center/cover no-repeat}
 @media(orientation:portrait){body:not(.hasbg)::before{background:url(bg.jpg) center bottom/100% auto no-repeat #05080d}}
+@media(orientation:portrait){html[data-device=mobile] body:not(.hasbg)::before{background:url(bg-tall.jpg) center/contain no-repeat #05080d}}
 .up{color:var(--up)}.down{color:var(--down)}
 #status,#status2{color:var(--mute);font-size:.85rem}
 .nav{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}.nav button{width:48px}
@@ -62,6 +63,12 @@ button:active:not(:disabled),select:active,input:active,textarea:active{backgrou
 </style>
 </head>
 <body>
+<dialog id="device">
+<p style="text-align:center;font-weight:700">คุณเข้าใช้งานผ่านอะไร?<br>Which device are you using?</p>
+<button type="button" data-d="pc">คอมพิวเตอร์ / Computer</button>
+<button type="button" data-d="mobile" style="margin-top:8px">มือถือ / Phone</button>
+<button type="button" data-d="ipad" style="margin-top:8px">iPad / แท็บเล็ต</button>
+</dialog>
 <div id="gate" style="max-width:360px;margin:8vh auto;padding:16px;text-align:center">
 <img src="logo.png" alt="Prasobkarntrade" style="width:100%;max-width:300px;border-radius:50%">
 <p>บันทึกการเทรดของคุณ<br>Your trading journal</p>
@@ -345,6 +352,9 @@ $('form').onsubmit=async e=>{
 };
 $('cancel').onclick=()=>{reset();render()};
 $('month').onchange=render;
+for(const b of $('device').querySelectorAll?$('device').querySelectorAll('button'):[])b.onclick=()=>{document.documentElement.dataset.device=b.dataset.d;$('device').close()};
+$('device').oncancel=e=>e.preventDefault();
+$('device').showModal();
 function setBg(data){
   document.body.classList.toggle('hasbg',!!data);
   if(data)document.body.style.setProperty('--photo','url('+data+')');else document.body.style.removeProperty('--photo');
@@ -406,7 +416,7 @@ else{
   $('logout').onclick=()=>auth.signOut();
   auth.onAuthStateChanged(user=>{
     if(stop)stop();stop=null;trades=[];col=null;msg='load';$('save').disabled=true;
-    document.querySelectorAll('dialog[open]').forEach(d=>d.close());
+    document.querySelectorAll('dialog[open]:not(#device)').forEach(d=>d.close());
     show(user?'menu':'gate');
     if(user){
       col=db.collection('users/'+user.uid+'/items');
